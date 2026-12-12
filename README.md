@@ -1,8 +1,26 @@
-# React + Vite
+# Hackathon Front
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React and Vite prototype for converting illustrative bond quantities into currency values and vice versa. The application uses static example prices and rates, not live financial data.
 
-Currently, two official plugins are available:
+## Local setup
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Requirements: Node.js 22 and Yarn Classic 1.x.
+
+```bash
+git clone https://github.com/lucasccgomes/hackathon-front.git
+cd hackathon-front
+corepack enable
+yarn install --frozen-lockfile
+yarn dev
+```
+
+Open the URL printed by Vite. No accounts, API keys or backend are required.
+
+## Build and tests
+
+```bash
+yarn build
+node --test test/*.test.js
+```
+
+The calculation tests cover both conversion directions and invalid input. This is an educational prototype, not a real investment pricing tool.
