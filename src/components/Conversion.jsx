@@ -4,11 +4,7 @@
 import React, { useState } from 'react'
 import Dropdown from './Dropdown' // Importing the Dropdown component we created earlier
 
-// Placeholder function to calculate values - the actual implementation will need real data
-const calculateValue = (quantity, bondPrice, currencyRate) => {
-  // This function would calculate the value based on bond price and currency rate
-  return quantity * bondPrice * currencyRate;
-}
+import { calculateValue, calculateQuantity } from './calculation';
 
 const Conversion = ({ bonds, currencies }) => {
   // States to store selected bond, currency, and input values
@@ -23,9 +19,9 @@ const Conversion = ({ bonds, currencies }) => {
     setQuantity(qty);
     // Perform calculation to update value based on quantity and selected bond and currency
     const calculatedValue = calculateValue(qty, selectedBond.price, selectedCurrency.rate);
-    console.log(`Selected Bond: ${selectedBond.name}, Price: ${selectedBond.price}`);
-    console.log(`Selected Currency: ${selectedCurrency.name}, Rate: ${selectedCurrency.rate}`);
-    console.log(`Quantity: ${qty}, Calculated Value: ${calculatedValue}`);
+
+
+
     setValue(calculatedValue);
   }
 
@@ -33,23 +29,30 @@ const Conversion = ({ bonds, currencies }) => {
     const val = e.target.value;
     setValue(val);
     // Perform calculation to update quantity based on value and selected bond and currency
-    const calculatedQuantity = val / (selectedBond.price * selectedCurrency.rate);
-    console.log(`Selected Bond: ${selectedBond.name}, Price: ${selectedBond.price}`);
-    console.log(`Selected Currency: ${selectedCurrency.name}, Rate: ${selectedCurrency.rate}`);
-    console.log(`Value: ${val}, Calculated Quantity: ${calculatedQuantity}`);
+    const calculatedQuantity = calculateQuantity(val, selectedBond.price, selectedCurrency.rate);
+
+
+
     setQuantity(calculatedQuantity);
   }
 
   return (
     <div className="p-4 bg-purple-700 rounded-lg shadow-lg text-white">
+      <p className="mb-4 text-sm">Demo only — illustrative prices and exchange rates, not live market data.</p>
       <div className="flex flex-col mb-4">
         <Dropdown
           label="Select Bond"
           items={bonds.map(bond => ({ name: bond.name, icon: bond.icon }))}
-          onSelect={(item) => setSelectedBond(bonds.find(bond => bond.name === item.name))}
+          onSelect={(item) => {
+            const bond = bonds.find(bond => bond.name === item.name);
+            setSelectedBond(bond);
+            setValue(calculateValue(quantity, bond.price, selectedCurrency.rate));
+          }}
         />
         <input
           type="number"
+          min="0"
+          step="any"
           placeholder="Quantity"
           value={quantity}
           onChange={handleQuantityChange}
@@ -60,10 +63,16 @@ const Conversion = ({ bonds, currencies }) => {
         <Dropdown
           label="Select Currency"
           items={currencies.map(currency => ({ name: currency.name, icon: currency.icon }))}
-          onSelect={(item) => setSelectedCurrency(currencies.find(currency => currency.name === item.name))}
+          onSelect={(item) => {
+            const currency = currencies.find(currency => currency.name === item.name);
+            setSelectedCurrency(currency);
+            setValue(calculateValue(quantity, selectedBond.price, currency.rate));
+          }}
         />
         <input
           type="number"
+          min="0"
+          step="any"
           placeholder="Value"
           value={value}
           onChange={handleValueChange}

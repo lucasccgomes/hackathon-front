@@ -8,17 +8,17 @@ export default function App() {
     <div>
       <Conversion
         bonds={[
-          { name: 'LFT', price: 1000, icon: <IconDocument />},
-          { name: 'LTN', price: 900, icon: <IconDocument />},
-          { name: 'NTN-F', price: 1100, icon: <IconDocument />},
-          { name: 'NTN-B', price: 950, icon: <IconDocument />},
-          { name: 'NTN-B Principal', price: 1050, icon: <IconDocument />},
-          { name: 'NTN-C', price: 900, icon: <IconDocument />},
+          { name: 'LFT', price: 1000, icon: IconDocument},
+          { name: 'LTN', price: 900, icon: IconDocument},
+          { name: 'NTN-F', price: 1100, icon: IconDocument},
+          { name: 'NTN-B', price: 950, icon: IconDocument},
+          { name: 'NTN-B Principal', price: 1050, icon: IconDocument},
+          { name: 'NTN-C', price: 900, icon: IconDocument},
           // Add other bonds as needed
         ]}
         currencies={[
-          { name: 'BRL', rate: 5.2, icon: <img src={IconBrl} alt="BRL" />},
-          { name: 'USD', rate: 1, icon: <img src={IconUsd} alt="USD" /> },
+          { name: 'BRL', rate: 5.2, icon: IconBrl},
+          { name: 'USD', rate: 1, icon: IconUsd },
           // ... other currencies
         ]}
       />
